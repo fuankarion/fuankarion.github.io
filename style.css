@@ -1,0 +1,265 @@
+:root {
+  /* --- Color palette (edit here to re-theme the whole page) --- */
+  --paper:      #FCFBF9;  /* background */
+  --ink:        #24211D;  /* primary text */
+  --muted:      #6B6560;  /* secondary text, captions */
+  --accent:     #7A2E3A;  /* links, highlights (deep burgundy) */
+  --accent-dim: #A85763;  /* hover state */
+  --rule:       #E5E1DA;  /* hairline dividers */
+  --nav-text:   #B9B2A8;  /* muted text on the dark nav bar */
+
+  /* --- Type --- */
+  --display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body:    "Newsreader", Georgia, serif;
+  --mono:    "IBM Plex Mono", ui-monospace, monospace;
+
+  --maxw: 760px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 19px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  transition: color .15s ease, border-color .15s ease;
+}
+a:hover { color: var(--accent-dim); border-color: var(--accent-dim); }
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ---------- Top navigation (dark bar) ---------- */
+nav {
+  position: sticky;
+  top: 0;
+  background: color-mix(in srgb, var(--ink) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 10;
+}
+nav .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+nav .brand {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: .02em;
+  color: var(--paper);
+  border: none;
+}
+nav .links { display: flex; gap: 22px; }
+nav .links a {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--nav-text);
+  border: none;
+}
+nav .links a:hover,
+nav .links a.active { color: var(--accent-dim); }
+
+/* ---------- Header / hero ---------- */
+header.hero { padding: 72px 0 40px; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: start;
+}
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(20px, 4vw, 36px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  margin: 0 0 14px;
+}
+.hero .role {
+  font-size: 20px;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+.hero .affil {
+  color: var(--muted);
+  margin: 0 0 22px;
+  font-style: italic;
+}
+.hero .contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.hero .contact a { color: var(--muted); border: none; }
+.hero .contact a:hover { color: var(--accent); }
+.hero .contact a { display: inline-flex; align-items: center; gap: 6px; }
+.hero .contact svg { display: block; }
+
+/* Portrait — remove this block and the <img> in HTML if you don't want a photo */
+.portrait {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  filter: grayscale(15%);
+}
+
+/* ---------- Sections ---------- */
+section { padding: 34px 0; border-top: 1px solid var(--rule); }
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin: 0 0 20px;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.section-link {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+.section-link:hover { color: var(--accent); border-color: var(--accent); }
+
+section p { margin: 0 0 16px; }
+section p:last-child { margin-bottom: 0; }
+
+/* Hyphenation keeps justified lines from opening up rivers at narrow widths. */
+#about p:not(.eyebrow) {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.interests { list-style: none; padding: 0; margin: 0; }
+.interests li {
+  padding: 10px 0;
+  display: flex;
+  gap: 16px;
+}
+/* Rule between rows, drawn on top so a truncated list never ends on a stray
+   separator. Beats the flex display above, which would otherwise unhide it. */
+.interests li + li { border-top: 1px solid var(--rule); }
+.interests li[hidden] { display: none; }
+
+.interests .tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  /* fixed column: never grows or shrinks, so every row's text starts at the
+     same x. Long labels wrap inside it instead of pushing the text right. */
+  flex: 0 0 150px;
+  padding-top: 4px;
+}
+/* Related-work links, on their own line under the description */
+.interests .proj-links {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+/* ---------- Publications (year + thumbnail hang in the left margin) ---------- */
+.pub {
+  display: grid;
+  grid-template-columns: 64px 96px 1fr;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.pub:last-child { border-bottom: none; }
+.pub .year {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--muted);
+  padding-top: 3px;
+}
+.pub-thumb {
+  width: 96px;
+  height: 146px;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+.pub .title { font-weight: 500; }
+.pub .authors { color: var(--muted); font-size: 17px; }
+.pub .venue { font-style: italic; color: var(--muted); font-size: 17px; }
+.pub .venue em { font-style: normal; } /* your own name un-italicized, see HTML */
+.pub .pub-links {
+  margin-top: 4px;
+  display: flex;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.pub .pub-links a { color: var(--muted); border: none; text-transform: uppercase; letter-spacing: .06em; }
+.pub .pub-links a:hover { color: var(--accent); }
+
+/* ---------- Footer ---------- */
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 30px 0 60px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  body { font-size: 18px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .portrait { width: 110px; height: 110px; }
+  nav .links { gap: 16px; }
+  .pub { grid-template-columns: 1fr; gap: 8px; }
+  .pub-thumb { width: 100%; height: auto; aspect-ratio: 3 / 2; grid-row: 1; }
+  .interests li { flex-direction: column; gap: 2px; }
+  .interests .tag { flex: none; }
+}
+
+/* Hero load-in + scroll reveal; all disabled under reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  header.hero { animation: rise .55s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* Blocks tagged .reveal start hidden and ease in when scrolled into view */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* Staggered children within a revealed block (used on publications) */
+  .reveal .stagger { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.is-visible .stagger { opacity: 1; transform: none; }
+}
